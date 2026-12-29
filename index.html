@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Jeżyk</title>
+<meta name="claude:search" content="Jeżyk: zręcznościowa gra w stylu dawnych kieszonkowych gier elektronicznych typu jajeczka (Game and Watch, LCD). Jeżyk w słomkowym kapeluszu łapie do koszyka owoce staczające się z czterech rynien. Sześć poziomów: truskawki, wiśnie, śliwki, gruszki, jabłka i ostatni, nieskończony, w którym trzeba omijać zepsute owoce. Gracz wpisuje nick, a po grze widzi ranking wyników. Czerwona obudowa, cztery zielone przyciski. An egg-catching handheld LCD arcade game with fruit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#d9253a;--deep:#a81428;--leaf:#2f8a3c;--ink:#2a1216}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;padding:10px;display:grid;place-items:center;overflow:hidden;color:var(--ink);font:800 15px/1.2 Nunito,system-ui,sans-serif;
+ background:repeating-linear-gradient(0deg,#3f9a4a55 0 28px,#0000 28px 56px),repeating-linear-gradient(90deg,#3f9a4a55 0 28px,#0000 28px 56px),#f4faee;
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;cursor:pointer;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#dev{width:min(100%,520px);height:min(100%,760px);display:grid;gap:12px;padding:14px;border-radius:34px;
+ grid-template:"top top" auto "lcd lcd" auto "info info" auto "l r" minmax(0,1fr)/1fr 1fr;
+ background:radial-gradient(ellipse 3px 5px at 50% 50%,#ffd76a 90%,#0000) 0 0/44px 52px,radial-gradient(ellipse 3px 5px at 50% 50%,#ffd76a 90%,#0000) 22px 26px/44px 52px,linear-gradient(160deg,#f0485a,var(--red) 45%,var(--deep));
+ box-shadow:inset 0 3px 0 #ff97a0,inset 0 -6px 0 #7d0c1c,0 10px 0 #20461f55}
+#top{grid-area:top;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:0;font:400 30px/1 "Lilita One",Nunito,sans-serif;color:#fff;text-shadow:0 3px 0 #7d0c1c}
+#keys{display:flex;gap:6px}
+#keys button{height:44px;padding:0 11px;border-radius:22px;background:#fff3f0;box-shadow:0 4px 0 #7d0c1c}
+#keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #7d0c1c}
+#keys button[aria-pressed=true]{background:#ffd76a}
+#bez{grid-area:lcd;align-self:center;width:100%;max-width:100%;aspect-ratio:3/2;margin:auto;padding:9px;border-radius:18px;background:#3a0a12;box-shadow:inset 0 3px 6px #0009,0 2px 0 #ff97a0}
+#lcd{display:block;width:100%;height:100%;border-radius:10px;background:linear-gradient(170deg,#d3dcc0,#bccaa6)}
+#info{grid-area:info;margin:0;justify-self:center;padding:5px 14px;border-radius:14px;background:#7d0c1c;color:#fff;text-align:center}
+.pad{display:grid;grid-template-rows:1fr 1fr;gap:14px;place-items:center}
+#l{grid-area:l}#r{grid-area:r}
+.pad button{width:min(100%,150px);height:min(100%,118px);min-height:44px;border-radius:40px;background:radial-gradient(circle at 40% 25%,#6cc870,var(--leaf) 60%);box-shadow:inset 0 2px 0 #a9e6a4,0 7px 0 #14481d,0 8px 0 5px #7d0c1c}
+.pad button:active,.pad .on{transform:translateY(5px);box-shadow:inset 0 2px 0 #a9e6a4,0 2px 0 #14481d,0 3px 0 5px #7d0c1c}
+.pad svg{width:44%;max-height:60%;display:block;margin:auto;fill:#fff}
+@media(min-aspect-ratio:5/4){
+ #dev{width:min(100%,1120px,190vh);height:min(100%,620px);gap:8px 16px;grid-template:"top top top" auto "l lcd r" minmax(0,1fr) "l info r" auto/minmax(84px,1fr) minmax(0,5fr) minmax(84px,1fr)}
+ #bez{width:auto;height:100%}
+}
+@media(max-height:430px){body{padding:4px}#dev{padding:8px 12px;border-radius:24px}h1{font-size:24px}#info{padding:2px 12px;font-size:13px}}
+.nick{flex:1;max-width:210px;height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:800 16px Nunito,system-ui,sans-serif;box-shadow:inset 0 2px 3px #0004;user-select:text;-webkit-user-select:text;touch-action:auto}
+.nick::placeholder{color:#7a5a5e;opacity:1}.nick:focus-visible{outline:3px solid #ffd76a}
+#dev{position:relative}
+#pan{position:absolute;inset:10px;z-index:2;display:flex;flex-direction:column;gap:10px;padding:18px 16px 16px;border-radius:26px;background:#fff8e6;box-shadow:0 0 0 4px #7d0c1c}
+#pan[hidden],#pf[hidden]{display:none}#pan p{margin:0}
+h2{margin:0;text-align:center;font:400 34px/1 "Lilita One",Nunito,sans-serif;color:var(--deep)}
+#ps{text-align:center;font-size:19px;margin-bottom:8px!important}#pf div{display:flex;gap:8px;justify-content:center}#pf .nick{box-shadow:inset 0 0 0 2px var(--red)}
+#pan button{height:46px;padding:0 20px;border-radius:23px;background:#ffd76a;box-shadow:0 4px 0 #b98a1e;touch-action:manipulation}
+#pan button:focus-visible{outline-color:var(--ink)}
+#pan #again{background:var(--leaf);color:#fff;box-shadow:0 4px 0 #14481d}
+#pl{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0;list-style:none;width:min(100%,460px);align-self:center;touch-action:pan-y}
+#pl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto 58px;gap:8px;align-items:baseline;padding:8px 12px;border-radius:12px;font-size:17px}
+#pl li:nth-child(odd){background:#f8e8c8}#pl li.me{background:var(--red);color:#fff}
+#pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pl i{font:700 14px Nunito,sans-serif}#pl b{text-align:right;font-size:19px}
+#pn{text-align:center;font-size:14px}#pb{display:flex;gap:10px;justify-content:center;padding-bottom:4px}
+@media(max-height:430px){#pan{gap:6px;padding:10px}h2{font-size:24px}#pl li{padding:4px 12px}#ps{margin-bottom:4px!important}}
+.s{opacity:.045}[id^=x]{opacity:0}.s.on{opacity:1}
+.bl{animation:b .5s steps(2,jump-none) infinite}@keyframes b{from{opacity:.1}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bl{animation:none}}
+</style></head><body>
+<main id="dev">
+<div id="top"><h1>Jeżyk</h1><input id="nick" class="nick" maxlength="14" placeholder="Twój nick" aria-label="Twój nick" autocomplete="off" spellcheck="false" enterkeyhint="done"><div id="keys">
+<button id="ga">Graj</button><button id="pz">Pauza</button><button id="rk">Ranking</button><button id="snd" aria-pressed="true">Dźwięk</button></div></div>
+<div id="bez"><svg id="lcd" viewBox="0 0 360 240" role="img" aria-label="Ekran gry: jeżyk łapie owoce z czterech rynien"></svg></div>
+<p id="info" aria-live="polite"></p>
+<div class="pad" id="l"><button data-p="0" aria-label="Lewo góra"></button><button data-p="1" aria-label="Lewo dół"></button></div>
+<div class="pad" id="r"><button data-p="2" aria-label="Prawo góra"></button><button data-p="3" aria-label="Prawo dół"></button></div>
+<section id="pan" role="dialog" aria-labelledby="ph" hidden><h2 id="ph">Ranking</h2>
+<form id="pf"><p id="ps"></p><div><input id="nick2" class="nick" maxlength="14" placeholder="Wpisz nick" aria-label="Nick do rankingu" autocomplete="off" spellcheck="false" enterkeyhint="done"><button>Zapisz</button></div></form>
+<ol id="pl"></ol><p id="pn"></p>
+<div id="pb"><button id="again">Zagraj</button><button id="shut">Zamknij</button></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), K='#2a1a1c', N=5;
+// ---------- rysunek: każda pozycja to osobny segment, jak w dawnym LCD ----------
+const berry=(x,y,a=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M0 8C-5 6-8 0-7-4-5-8 5-8 7-4 8 0 5 6 0 8Z" fill="#cf1f35" stroke="${K}"/><path d="M-6-5-3-7-4-10 0-7 4-10 3-7 6-5 2-4 0-2-2-4Z" fill="#2f7a35"/><path d="M-3-1v1M3-1v1M0 2v1" stroke="#ffe08a" stroke-width="1.3" stroke-linecap="round"/></g>`;
+// ---------- owoce: kolejność = kolejność poziomów ----------
+const st0=`stroke="${K}"`,leaf='<path d="M0-6Q3-13 9-11 7-5 0-6Z" fill="#3f8f45"/>';
+const FR=[
+ {n:'truskawki',g:'truskawek',c:'#cf1f35',s:berry(0,0)},
+ {n:'wiśnie',g:'wiśni',c:'#8d1030',s:`<path d="M-4 2Q-3-6 3-10 5-4 5 2" fill="none" stroke="#3f7d3f" stroke-width="1.6"/><path d="M3-10Q8-13 10-8 6-6 3-10Z" fill="#3f8f45"/><circle cx="-4" cy="4" r="4.6" fill="#a3123a" ${st0}/><circle cx="5" cy="4" r="4.6" fill="#a3123a" ${st0}/><path d="M-6 2.5l1-1M3 2.5l1-1" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`},
+ {n:'śliwki',g:'śliwek',c:'#5a3494',s:`${leaf}<ellipse cy="1" rx="6.5" ry="8" fill="#6a3fae" ${st0}/><path d="M1-6Q-3 1 1 8" fill="none" stroke="#3d2170" stroke-width="1.2"/><path d="M-4-1v3" stroke="#c9b3f0" stroke-width="1.5" stroke-linecap="round"/>`},
+ {n:'gruszki',g:'gruszek',c:'#d9b021',s:`<path d="M0-8 1-12" stroke="#7a4a22" stroke-width="1.8"/><path d="M0-9C4-9 3-4 5-1 9 3 7 9 0 9S-9 3-5-1C-3-4-4-9 0-9Z" fill="#f2cf3a" ${st0}/><path d="M-4 3v2" stroke="#fff6c8" stroke-width="1.6" stroke-linecap="round"/>`},
+ {n:'jabłka',g:'jabłek',c:'#7fb52e',s:`${leaf}<path d="M0-5C4-8 9-5 8 1 7 7 3 9 0 7-3 9-7 7-8 1-9-5-4-8 0-5Z" fill="#8fce3c" ${st0}/><path d="M0-5V-9" stroke="#7a4a22" stroke-width="1.8"/><path d="M-5-1v2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`}];
+// zepsuty owoc: ten sam kształt, ale brązowy, z pleśnią i muchami
+const rot=o=>o.s.replace(/fill="#(?!fff)[0-9a-f]{6}"/g,'fill="#76592f"').replace(/stroke="#(?!2a1a1c)[0-9a-f]{3,6}"/g,'stroke="#4d3a1c"')
+ +`<circle cx="-3" cy="3" r="3.4" fill="#c3d6a4" stroke="#6f8a4c" stroke-width=".8"/><circle cx="4" cy="0" r="2.3" fill="#c3d6a4" stroke="#6f8a4c" stroke-width=".8"/><circle cx="-3.5" cy="3" r="1" fill="#5f7d3e"/>`
+ +[[-9,-9],[9,-10],[11,3]].map(([x,y])=>`<ellipse cx="${x-1.5}" cy="${y-1.5}" rx="1.6" ry="1" fill="#fff" ${st0} stroke-width=".4"/><circle cx="${x}" cy="${y}" r="1.4" fill="${K}"/>`).join('');
+const GOAL=[70,70,80,90,100],LAST=5;      // ile owoców złapać na poziomach 1-5; szósty nie ma końca
+const LOSS=5;                             // tyle punktów zabiera zepsuty owoc
+const BASE=[0,.18,.32,.46,.6];           // trudność na początku poziomów 1-5 (skala 0-1)
+const END={from:.66,cap:.85,after:80,bad:.28}; // ostatni poziom: start, stały pułap, po ilu owocach pułap, udział zepsutych
+const SIZE=[0,1,1.35,1.75];              // wielkość owocu za 1, 2 i 3 punkty
+const splat=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 2C-17-3-9-3-9-6-8-10-4-6-1-8 2-12 5-6 8-6 13-7 10-2 14 0 17 4 8 5 0 5S-12 6-14 2Z" style="fill:var(--j,#cf1f35)" stroke="${K}"/><path d="M-5-4-1-1 4-5 2 1-4 2Z" fill="#2f7a35"/></g>`;
+const snail=(x,y,f)=>`<g transform="translate(${x} ${y})"><path d="M-14 0Q-16-8-12-9-8-9-8-3H8L13 0Z" fill="#e9c98f" stroke="${K}"/><path d="M-13-9-16-14M-10-9-9-15" stroke="${K}" stroke-width="1.4" fill="none"/><circle cx="2" cy="-7" r="7" fill="#a5633a" stroke="${K}"/><path d="M2-7q3-2 3 1T0-3-3-9 5-12" fill="none" stroke="${K}"/>${f?`<circle cx="-15" cy="-3" r="2" fill="#cf1f35"/>`:''}</g>`;
+const bird=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-22 6-6-2Q-6-15 5-15 13-14 13-6 12 8 0 9-8 9-22 6Z" fill="#33303f" stroke="${K}"/><path d="M12-10 22-7 12-5Z" fill="#f0a52a" stroke="${K}" stroke-width=".7"/><circle cx="7" cy="-9" r="2.4" fill="#fff"/><circle cx="7.8" cy="-9" r="1.2"/><path d="M-10 2Q-2-3 3 3-3 8-10 2Z" fill="#5b5672"/><path d="M-3 9v5M3 9v5" stroke="#f0a52a" stroke-width="1.6"/></g>`;
+const bush=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-30 14Q-34 0-22-2-18-14-6-10 4-18 12-8 26-10 26 2 36 8 28 14Z" fill="#3f7d3f"/><path d="M-30 14Q-14 4 0 10T28 14Z" fill="#2c6030"/>${berry(-14,2,20,.55)}${berry(8,0,-15,.55)}</g>`;
+let spikes='';for(let i=0;i<=26;i++){const a=(-125+i*9)*Math.PI/180,o=i%2?1:.78;spikes+=`${i?'L':'M'}${(6+34*o*Math.cos(a)).toFixed(1)} ${(-50+45*o*Math.sin(a)).toFixed(1)}`}
+const body=`<path d="${spikes}Z" fill="#6d4630" stroke="${K}" stroke-linejoin="round"/>
+<path d="M-9-14-11-3M8-14 9-3" stroke="#d9a878" stroke-width="7"/><path d="M-21 0Q-20-7-10-6-4-5-5 0ZM0 0Q0-7 9-6 16-5 15 0Z" fill="#5b3524" stroke="${K}"/>
+<ellipse cx="-3" cy="-34" rx="17" ry="22" fill="#f6dfba" stroke="${K}"/><path d="M-20-32Q-3-25 14-32 16-12 10-10H1L-1-14-4-10H-14Q-21-14-20-32Z" fill="#2f6f9a" stroke="${K}"/><path d="M-14-31-13-46M8-31 7-46" stroke="#2f6f9a" stroke-width="4"/>
+<path d="M10-68Q10-56-6-57-16-57-22-62L-33-65Q-36-69-32-71L-22-76Q-16-86-4-85 10-83 10-68Z" fill="#f6dfba" stroke="${K}"/>
+<circle cx="-33" cy="-69" r="3.6" fill="${K}"/><circle cx="-16" cy="-73" r="3.4" fill="#fff" stroke="${K}" stroke-width=".8"/><circle cx="-17" cy="-73" r="1.8"/><circle cx="-10" cy="-65" r="3" fill="#ef9a8c"/><path d="M-26-64Q-20-58-14-62" fill="none" stroke="${K}" stroke-width="1.4"/><circle cx="5" cy="-73" r="4.5" fill="#d9a878" stroke="${K}"/>
+<g transform="rotate(8 -4 -83)"><path d="M-16-83Q-16-99-3-99 10-99 10-83Z" fill="#f2c94c" stroke="${K}"/><path d="M-16-84v-4H10v4Z" fill="#cf1f35"/><ellipse cx="-3" cy="-83" rx="24" ry="4" fill="#f2c94c" stroke="${K}"/></g>`;
+const basket=(x,y)=>`<path d="M${x-14} ${y-6}Q${x}-${-y+24} ${x+14} ${y-6}" fill="none" stroke="#7a4a22" stroke-width="2.5"/><path d="M${x-15} ${y-6}H${x+15}L${x+11} ${y+11}H${x-11}Z" fill="#c98a45" stroke="${K}"/><path d="M${x-13} ${y}H${x+13}M${x-12} ${y+5}H${x+12}M${x-5} ${y-6}v17M${x+5} ${y-6}v17" stroke="#7a4a22" stroke-width="1.2"/>`;
+const S=(id,h)=>`<g class="s" id="${id}">${h}</g>`, O=v=>v?58:3, X=i=>36+i*15, Y=(i,v)=>59+i*7.4+O(v);
+const at=(i,v,z)=>`translate(${X(i)} ${(Y(i,v)-1-(SIZE[z]-1)*8).toFixed(1)}) rotate(${i*75}) scale(${SIZE[z]})`;
+function half(r){
+  let h='';
+  for(const v of [0,1]){const y=O(v);h+=`<path d="M-90 ${59+y}H22L101 ${98+y}V${103+y}L20 ${67+y}H-90Z" fill="#9a6335" stroke="${K}"/><path d="M52 ${79+y}V${v?218:134}M88 ${96+y}V${v?218:151}" stroke="#7a4a22" stroke-width="4"/>`+bird(18,45+y)}
+  h+=bush(24,206);
+  for(const v of [0,1])for(let i=0;i<N;i++)h+=S(`b${r*2+v}_${i}`,`<use id="u${r*2+v}_${i}" href="#f0" transform="${at(i,v,1)}"/>`);
+  h+=S('sp'+r,splat(113,219));
+  for(let i=0;i<4;i++)h+=S(`sn${r}_${i}`,snail(92-i*24,225,i));
+  // jeżyk stoi w miejscu, a krótką ręką wystawia koszyk w górę albo w dół
+  h+='<g transform="translate(163 216)">'+S('h'+r,body);
+  [[-54,-95],[-50,-40]].forEach(([x,y],v)=>{const p=r*2+v,d=v?'M-9-46Q-18-42-40-36':'M-9-46Q-37-49-51-86';
+    h+=S('c'+p,`<g transform="translate(${x} ${y-9}) rotate(20)"><use id="cu${p}" href="#f0"/></g>`)
+    +S('a'+p,`<path d="${d}" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#d9a878" stroke-width="6" stroke-linecap="round"/>`+basket(x,y))
+    +S('x'+p,['#fff" stroke-width="8','#cf1f35" stroke-width="5'].map(c=>`<path d="M${x-15} ${y-20}l30 32m0-32l-30 32" stroke="${c}" stroke-linecap="round"/>`).join(''))});
+  h+='</g>';
+  return `<g${r?' transform="translate(360) scale(-1 1)"':''}>${h}</g>`;
+}
+const seg=[[2,0,10,0],[12,2,12,11],[12,15,12,24],[2,26,10,26],[0,15,0,24],[0,2,0,11],[2,13,10,13]];
+let dg='';for(let d=0;d<4;d++)seg.forEach((s,i)=>dg+=`<path class="s" id="d${d}${i}" d="M${142+d*21+s[0]} ${10+s[1]}L${142+d*21+s[2]} ${10+s[3]}"/>`);
+$('lcd').innerHTML=`<defs>${FR.map((o,i)=>`<g id="f${i}">${o.s}</g><g id="r${i}">${rot(o)}</g>`).join('')}</defs><path d="M-90 224L0 222Q90 212 180 218T360 222L450 224V500H-90Z" fill="#8fb06a"/><path d="M-90 232L0 231Q90 224 180 230T360 231L450 232V500H-90Z" fill="#6f9450"/>
+<path d="M-90-200H44V0Q42 13 32 9 24 22 14 14 6 24-90 20ZM450-200H316V0Q318 13 328 9 336 22 346 14 354 24 450 20Z" fill="#3f7d3f"/>
+${half(0)}${half(1)}
+${S('mole',`<path d="M166 228Q164 200 180 199 196 200 194 228Z" fill="#54474f" stroke="${K}"/><circle cx="174" cy="210" r="4" fill="none" stroke="#f2c94c" stroke-width="1.6"/><circle cx="186" cy="210" r="4" fill="none" stroke="#f2c94c" stroke-width="1.6"/><circle cx="174" cy="210" r="1.3" fill="#fff"/><circle cx="186" cy="210" r="1.3" fill="#fff"/><ellipse cx="180" cy="217" rx="4" ry="3" fill="#f3a3a8"/>`)}
+<path d="M154 234Q160 222 170 223 180 218 190 223 200 222 206 234Z" fill="#7a5232" stroke="${K}"/>
+<g fill="none" stroke="${K}" stroke-width="3.4" stroke-linecap="round" id="dg">${dg}<path class="s" id="col" d="M180 18v1M180 28v1" /></g>
+${[0,1,2].map(i=>S('m'+i,splat(66+i*24,24,.7))).join('')}
+<g font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="${K}"><text class="s" id="pt" y="110" text-anchor="middle" font-size="24" fill="#cf1f35" stroke="#fff" stroke-width="4" paint-order="stroke"></text><g id="box"><rect x="48" y="58" width="264" height="84" rx="14" fill="#fff8e6" stroke="${K}" stroke-width="2"/><g id="bi"></g><text id="msg" x="180" y="97" text-anchor="middle" font-size="34"></text><text id="msg2" x="180" y="126" text-anchor="middle" font-size="17"></text></g><g id="q"></g></g>`;
+[-145,145,-35,35].forEach((a,i)=>document.querySelectorAll('[data-p]')[i].innerHTML=`<svg viewBox="0 0 40 40"><path transform="rotate(${a} 20 20)" d="M20 7Q22 5 24 7L36 18Q38 20 36 22L24 33Q21 35 21 31V25H6Q4 25 4 23V17Q4 15 6 15H21V9Z"/></svg>`);
+
+// ---------- stan ----------
+// zapis tylko na tym urządzeniu: nick, dźwięk i wyniki
+let nick='',sound=true,own=[],mine=null;
+const ok=e=>e&&typeof e.id==='string'&&Number.isFinite(e.s)&&e.s>0;
+try{const s=JSON.parse(localStorage.getItem('truskaweczki'));if(s){sound=s.sound!==false;nick=String(s.nick||'').slice(0,14);own=(s.own||[]).filter(ok);
+  if(!s.own&&s.B2>0)own=[{id:'dawny-rekord',n:nick,s:s.B2|0,l:0}]}}catch{}
+const save=()=>{try{localStorage.setItem('truskaweczki',JSON.stringify({nick,sound,own}))}catch{}};
+const table=()=>[...own].sort((a,b)=>b.s-a.s||(a.t||0)-(b.t||0));
+const best=()=>table()[0]?.s||0;
+// st: demo | play | miss | pause | over ; mis liczone w połówkach (6 = koniec)
+let st='demo',pos=1,score=0,mis=0,bs=[],tick=0,due=0,lane=0,mole=0,moleAt=60,timer,miss=null,caught=-1,cf=0,lvl=0,cnt=0,pt=0,ptT=0,badL=-1,badT=0,back='play',lock=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+let ac;
+function beep(f,d=.05,t=0,v=.05){
+  if(!sound||st==='demo')return;
+  try{ac??=new (window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}
+}
+const DG=['012345','12','01643','01623','5612','05623','056234','012','0123456','012356'];
+const on=(id,v)=>$(id).classList.toggle('on',!!v);
+const attr=(id,a,v)=>{const e=$(id);if(e.getAttribute(a)!==v)e.setAttribute(a,v)},use=(id,k)=>attr(id,'href','#'+k);
+let qs='',bs0='';
+function draw(){
+  for(let l=0;l<4;l++){for(let i=0;i<N;i++){const b=bs.find(b=>b.l===l&&b.i===i);on(`b${l}_${i}`,b);use(`u${l}_${i}`,b?(b.bad?'r':'f')+b.k:'f'+Math.min(lvl,4));attr(`u${l}_${i}`,'transform',at(i,l%2,b?b.z:1))}on('a'+l,pos===l);on('c'+l,(caught===l&&pos===l)||(badL===l&&pos===l));on('x'+l,badL===l&&pos===l);use('cu'+l,(badL===l?'r':'f')+cf)}
+  for(const r of [0,1]){on('h'+r,pos>>1===r);{on('sp'+r,miss&&miss.r===r&&miss.n<3);if(miss)$('sp'+r).style.setProperty('--j',FR[miss.k].c)}for(let i=0;i<4;i++)on(`sn${r}_${i}`,miss&&miss.r===r&&miss.n-1===i)}
+  on('mole',mole>0);
+  for(let i=0;i<3;i++){const h=mis-i*2;on('m'+i,h>0);$('m'+i).classList.toggle('bl',h===1)}
+  const now=new Date(),demo=st==='demo',t=demo?String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0'):String(score).padStart(4,' ');
+  for(let d=0;d<4;d++)for(let i=0;i<7;i++)on(`d${d}${i}`,t[d]!==' '&&DG[t[d]].includes(i));
+  on('col',demo);
+  attr('dg','transform',demo?'skewX(-4) translate(3)':'translate(107 2) skewX(-4) scale(.9)');
+  on('pt',(pt>1||pt<0)&&tick<ptT);if(pt>1||pt<0){$('pt').textContent=pt<0?'−'+-pt:'+'+pt;attr('pt','x',pos<2?'163':'197')}
+  const fin=lvl===LAST;
+  const m=st==='pause'?['Pauza','Graj dalej: dowolny przycisk']:st==='over'?['Koniec gry',`Wynik: ${score}`]:
+    st==='lvl'?['Poziom '+(lvl+1),fin?`Zepsute zabierają ${LOSS} punktów`:`${FR[lvl].n}: złap ${GOAL[lvl]}`]:null;
+  $('box').style.display=m?'':'none';if(m){$('msg').textContent=m[0];$('msg2').textContent=m[1]}
+  const ic=(k,x,y,z)=>`<use href="#${k}" transform="translate(${x} ${y}) scale(${z})"/>`;
+  const bi=st!=='lvl'?'':fin?ic('f4',80,86,2)+ic('r4',280,86,2)+'<path d="M260 66l40 40m0-40l-40 40" stroke="#cf1f35" stroke-width="5" stroke-linecap="round"/>':ic('f'+lvl,80,86,2)+ic('f'+lvl,280,86,2);
+  if(bi!==bs0)$('bi').innerHTML=bs0=bi;
+  // pośrodku duży licznik owoców, punkty po prawej, błędy po lewej
+  const q=demo?'':ic('f'+(fin?cf:lvl),146,23,1.6)+`<text x="164" y="33" font-size="30">${cnt}${fin?'':`<tspan font-size="17">/${GOAL[lvl]}</tspan>`}</text>`;
+  if(q!==qs)$('q').innerHTML=qs=q;
+  $('pz').textContent=st==='pause'?'Graj':'Pauza';
+  $('ga').textContent=demo||st==='over'?'Graj':'Od nowa';
+  const inf=demo?(best()?`Rekord: ${best()}`:'Naciśnij Graj'):st==='over'?`Wynik ${score}`:
+    badL>=0?`Zepsuty owoc: −${LOSS} punktów`:lvl<LAST?`Poziom ${lvl+1}: ${FR[lvl].n}`:'Poziom 6: łap świeże, omijaj zepsute';
+  if($('info').textContent!==inf)$('info').textContent=inf;
+}
+// na poziomach 1-5 trudność rośnie z poziomem i trochę w jego trakcie; na szóstym dochodzi do pułapu i już się nie zmienia
+const diff=()=>st==='demo'?.15:Math.min(1,(lvl<LAST?BASE[lvl]+cnt/GOAL[lvl]*.14:Math.min(END.cap,END.from+cnt/END.after*(END.cap-END.from)))+.08);
+const rnd=a=>a[Math.random()*a.length|0];
+function fruit(){
+  const mix=st==='demo'||lvl===LAST,bad=st!=='demo'&&lvl===LAST&&Math.random()<END.bad,x=Math.random();
+  return {k:mix?rnd([0,1,2,3,4]):lvl,bad,z:bad||x>.16?1:x>.05?2:3};
+}
+function enter(){st='lvl';cnt=pt=0;badL=-1;bs=[];miss=null;caught=-1;mole=0;moleAt=tick+50+Math.random()*60;[784,988,1175].forEach((q,i)=>beep(q,.1,.15+i*.1));draw();go(2600)}
+const fail=m=>{st='miss';miss={n:0,...m};mis=Math.min(6,mis+(mole>0?1:2));bs=[];beep(180,.25,0,.08);beep(120,.35,.2,.08);draw();go(500)};
+function finish(){st='over';lock=Date.now()+900;mine=null;
+  if(score>0){mine={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),n:nick,s:score,l:lvl+1,t:Date.now()};keep()}
+  draw();clearTimeout(timer);timer=setTimeout(()=>{if(st==='over')panel(true)},1500)}
+const pick=()=>{lane=Math.random()*4|0};
+const go=ms=>{clearTimeout(timer);timer=setTimeout(step,ms)};
+function step(){
+  if(st==='miss')return missStep();
+  if(st==='lvl'){st='play';due=tick+1;pick();draw()}
+  if(st!=='play'&&st!=='demo')return;
+  tick++;caught=-1;if(tick>=badT)badL=-1;
+  const l=tick%4;let moved=false;
+  for(const b of bs)if(b.l===l){b.i++;moved=true}
+  const f=bs.find(b=>b.l===l&&b.i>=N);
+  if(f){
+    bs=bs.filter(b=>b!==f);
+    if(pos===l){
+      cf=f.k;
+      if(f.bad){score=Math.max(0,score-LOSS);badL=l;badT=ptT=tick+7;pt=-LOSS;beep(240,.12,0,.08);beep(160,.18,.1,.08)}
+      else caught=l;
+      if(st==='play'&&!f.bad){badL=-1;score+=f.z;cnt++;pt=f.z;ptT=tick+7;beep(1320,.06);beep(1760,.08,.06);
+        if(f.z>1)beep(2093,.08,.13);if(f.z>2)beep(2637,.1,.2);
+        if(lvl<LAST&&cnt>=GOAL[lvl]){lvl++;mis=Math.max(0,mis-2);return enter()}
+      }
+    }else if(st==='play'&&!f.bad)return fail({r:l>>1,k:f.k});
+  }else if(moved)beep([660,520,740,590][l],.03,0,.03);
+  if(tick>=due&&l===lane){bs.push({l,i:0,...fruit()});due=tick+Math.round(6-3*diff());pick()}
+  if(mole>0){if(!--mole)moleAt=tick+60+Math.random()*70}else if(tick>=moleAt)mole=36;
+  if(st==='demo'){const n=bs.reduce((a,b)=>!a||b.i>a.i?b:a,null);if(n&&n.i>1)pos=n.l}
+  draw();go(230-130*diff());
+}
+function missStep(){
+  miss.n++;if(miss.n<5){beep(300+miss.n*40,.04);draw();return go(260)}
+  miss=null;
+  if(mis>=6){[660,520,440,330].forEach((q,i)=>beep(q,.16,i*.17,.07));return finish()}
+  st='play';due=tick+2;pick();draw();go(500);
+}
+function start(){panel(false);score=mis=tick=lvl=0;pos=1;enter()}
+function pause(){if(st==='play'||st==='miss'||st==='lvl'){back=st;st='pause';clearTimeout(timer);draw()}else if(st==='pause'){st=back;draw();go(450)}}
+function move(p){
+  if(st==='demo')return start();
+  if(st==='over'){if(Date.now()>lock)start();return}
+  if(st==='pause')pause();
+  pos=p;caught=badL=-1;draw();
+}
+// ---------- nick i ranking ----------
+const hold=()=>{if(st==='play'||st==='miss'||st==='lvl')pause()};
+function keep(){
+  own=[mine,...own.filter(e=>e.id!==mine.id)].sort((a,b)=>b.s-a.s).slice(0,20);save();
+}
+function setNick(v){
+  v=v.trim().slice(0,14);$('nick').value=$('nick2').value=v;if(v===nick)return;
+  nick=v;save();if(mine&&st==='over'){mine={...mine,n:nick};keep()}list();
+}
+function list(){
+  if($('pan').hidden)return;
+  const a=table(),me=mine&&st==='over'?a.findIndex(e=>e.id===mine.id):-1,rows=a.slice(0,10).map((e,i)=>[e,i]);
+  if(me>=10)rows.push([a[me],me]);
+  $('pf').hidden=st!=='over'||!score;$('ps').textContent=me>=0?`Twój wynik: ${score}, miejsce ${me+1}`:'';
+  $('pl').replaceChildren(...rows.map(([e,i])=>{
+    const li=document.createElement('li'),c=(t,x)=>{const n=document.createElement(t);n.textContent=x;li.append(n)};
+    if(i===me)li.className='me';c('b',i+1+'.');c('span',String(e.n||'Bez nicku').slice(0,14));c('i',e.l?'poziom '+(e.l|0):'');c('b',e.s);li.firstChild.style.textAlign='left';return li}));
+  $('pn').textContent=a.length?'':'Nie ma jeszcze żadnych wyników.';
+  $('again').textContent=st==='over'||st==='demo'?'Zagraj':'Od nowa';
+}
+function panel(v){$('pan').hidden=!v;if(v){$('nick2').value=nick;list()}}
+// ---------- sterowanie ----------
+const pads=[...document.querySelectorAll('[data-p]')];
+pads.forEach((b,p)=>{b.addEventListener('pointerdown',e=>{e.preventDefault();move(p)});b.addEventListener('click',e=>{if(!e.detail)move(p)})});
+$('ga').onclick=$('again').onclick=start;$('pz').onclick=pause;
+$('rk').onclick=()=>{hold();panel(true)};$('shut').onclick=()=>panel(false);
+for(const i of ['nick','nick2']){$(i).value=nick;$(i).onfocus=hold;$(i).onchange=()=>setNick($(i).value)}
+$('nick').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('pf').onsubmit=e=>{e.preventDefault();setNick($('nick2').value);$('nick2').blur()};
+const ss=()=>$('snd').setAttribute('aria-pressed',sound);ss();
+$('snd').onclick=()=>{sound=!sound;ss();save();beep(990,.06)};
+const KM={KeyQ:0,KeyA:1,KeyP:2,KeyL:3,Numpad7:0,Numpad1:1,Numpad9:2,Numpad3:3};
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;if(!$('pan').hidden){if(e.key==='Escape')panel(false);return}
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;let p=KM[e.code];
+  if(e.key==='ArrowLeft')p=pos&1;if(e.key==='ArrowRight')p=2+(pos&1);if(e.key==='ArrowUp')p=pos&2;if(e.key==='ArrowDown')p=pos|1;
+  if(p!==undefined){e.preventDefault();move(p);pads[p].classList.add('on');setTimeout(()=>pads[p].classList.remove('on'),110)}
+  else if(e.key==='Escape'||(e.code==='Space'&&e.target.tagName!=='BUTTON')){e.preventDefault();pause()}
+});
+addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(st==='play'||st==='miss'||st==='lvl'))pause()});
+// ---------- start (gra przetrwa odświeżenie strony po nowej wersji) ----------
+const boot=d=>{
+  if(d&&d.v===3&&d.st!=='demo'){({pos,score,mis,bs,tick,due,lane,mole,moleAt,miss,lvl,cnt,mine}=d);back=d.st==='pause'?d.back:d.st;st=d.st==='over'?'over':'pause';draw();if(st==='over')panel(true);return}
+  pick();draw();if(!calm)go(300);
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({st,back,pos,score,mis,bs,tick,due,lane,mole,moleAt,miss,lvl,cnt,mine,v:3}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
